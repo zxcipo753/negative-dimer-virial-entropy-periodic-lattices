@@ -1,6 +1,6 @@
 # Negative Dimer Entropy Corrections and Virial Coefficients on Vertex-Transitive Bipartite Lattices of Every Rank at Least Two
 
-Peiwei Wu and Qian Peng · December 30, 2026
+Peiwei Wu and Qian Peng · 2026-12-30
 
 [Read the paper](main.pdf) · [TeX source](main.tex) · [Exact verifier](verify.py) · [Citation](CITATION.cff)
 
