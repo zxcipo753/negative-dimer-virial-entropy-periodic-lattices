@@ -25,7 +25,8 @@ pdfsubject={Monomer-dimer model on periodic graphs}}
 \newcommand{\Gseven}{G_d^{(7)}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\lunars}{https://github.com/DiscreteAlias/monomer-dimer-virial}
+\newcommand{\lunarsrev}{5e37cc2cfc80928a7f7f98fc92a2875f3db7ee70}
+\newcommand{\lunars}{https://github.com/DiscreteAlias/monomer-dimer-virial/blob/\lunarsrev}
 \setlength{\emergencystretch}{1em}
 \setlength{\parindent}{1.35em}
 \raggedbottom
@@ -36,7 +37,7 @@ pdfsubject={Monomer-dimer model on periodic graphs}}
 Coefficients on Vertex-Transitive Bipartite Lattices\\
 of Every Rank at Least Two}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
-\date{2026-12-30}
+\date{December 30, 2026}
 
 \begin{document}
 \maketitle
@@ -52,30 +53,31 @@ the rank from the local matching calculation. Every finite quotient by
 a positive multiple of the displayed period group already gives the
 stated coefficients. The rank-three example of degree seven admits a
 crossing-free straight-line embedding with unit coordinate periods.
-Lunars Research previously obtained counterexamples in ranks four
-and six, including examples of degree four. Our results leave open the
-hypercubic case and the corresponding rank-two questions in degrees
-three and four.
+Lunars Research previously obtained unit-contact counterexamples in
+ranks four and six, including examples of degree four.
 \end{abstract}
 
 \section{Two coefficient inequalities}\label{sec:intro}
 
 How much of the positivity observed on the square and cubic lattices
 follows from symmetry alone? Butera, Federbush and Pernici
-\cite{BFP13,BFP15} computed long positive initial segments of the dimer
-expansions on these and other lattices. Federbush
-\cite[Sections I and II]{F21} records positivity through order twenty
-on hypercubic lattices in every dimension. His conjectures I.4 and II.3
-ask for positivity at \emph{all} orders on every infinite regular
-vertex-transitive bipartite lattice. We give examples violating both
-inequalities in each prescribed periodic rank $d\ge 2$.
+\cite{BFP13,BFP15} computed long positive initial segments of the
+entropy correction and virial series on these and other lattices.
+In 2015 they conjectured that all virial coefficients are positive on
+every infinite regular lattice \cite[Section~II]{BFP15}. Federbush
+\cite[v5, I.2 and II.1]{F21} records positive coefficients through order
+twenty in both series on hypercubic lattices in every dimension.
+Conjectures I.4 and II.3 of the same version assert positivity at
+\emph{all} orders on every infinite regular vertex-transitive bipartite
+lattice. We give examples violating both inequalities in each
+prescribed periodic rank $d\ge 2$.
 
 A lattice here is a connected infinite graph with a finitely generated
 abelian group of automorphisms having finitely many vertex orbits
-\cite[p.~1]{F17}. Our translation group acts freely and is isomorphic
-to $\Z^d$. We also establish ball growth of order $R^d$. Transitivity
-refers to the full graph automorphism group. A fundamental domain can contain many
-vertices.
+\cite[p.~1, opening definition]{F17}. Our translation group acts freely
+and is isomorphic to $\Z^d$. We also establish ball growth of order
+$R^d$. Transitivity refers to the full graph automorphism group.
+A fundamental domain can contain many vertices.
 
 \paragraph{Normalization.}
 A matching of $j$ edges has weight $z^j$. Write $P(z)$ for the limiting
@@ -95,8 +97,8 @@ The entropy splits as $\lambda=R_r+A$ with
  \end{aligned}
 \end{equation}
 Section~\ref{sec:limit} proves these expansions near zero, gives
-$\lambda$ its fixed-density interpretation, and derives the identity of
-\cite[eq.~(12)]{BFP15}
+$\lambda$ its fixed-density interpretation, and derives the
+Butera--Federbush--Pernici identity \cite[eqs.~(5) and~(12)]{BFP15}
 \begin{equation}\label{eq:dual}
  m_1=\tfrac12,\qquad m_k=\frac1k-(k-1)a_k\quad(k\ge2).
 \end{equation}
@@ -128,7 +130,8 @@ $\Z^d$-action and $|B(o,R)|=\Theta(R^d)$. On this lattice
 \end{align*}
 All $a_2,\ldots,a_{17}$ and $m_1,\ldots,m_{34}$ are strictly positive.
 In rank three the lattice has a crossing-free periodic straight-line
-embedding in $\R^3$ with the unit-cube properties in \cite[p.~1]{F17}.
+embedding in $\R^3$ with the unit-cube properties in
+\cite[p.~1, items~1--4]{F17}.
 \end{theorem}
 
 \paragraph{Relation to earlier counterexamples.}
@@ -149,19 +152,19 @@ The finite differences of matching counts in Sections III and IV of
 Lunars Research \cite{LR} gives vertex-transitive unit-contact examples
 in degree four at ranks four and six and in degree five at rank six.
 On each of those lattices both sequences take each sign infinitely
-often. Their accompanying \emph{Monomer--dimer signs in four and six
-dimensions}, p.~12, gives a separate construction in ranks
-$1+786432t$ for positive integers $t$. Its degree-five calculation has
-exactly the pair in Theorem~\ref{thm:five}, including the first negative
-orders. The same archive realizes prescribed neighborhoods of trees of
+often. Section~12 of their accompanying audit gives a separate
+construction in ranks $1+786432t$ for positive integers $t$. In degree
+five the first negative orders and exact coefficients are those of
+Theorem~\ref{thm:five} (\texttt{verify.log}, lines~11--13).
+Section~13 of the audit realizes prescribed neighborhoods of trees of
 complete bipartite cells in arithmetic progressions of ranks.
 
-Here the rank can be chosen independently of the required neighborhood.
-In particular the two theorems apply in ranks two and three. We obtain
-explicit finite orders and make no assertion of infinite oscillation
-or equal edge lengths. The ordinary hypercubic lattices, with one site
-per translation cell, remain outside these constructions. The cases
-of degrees three and four in rank two are also left open here.
+Theorems~\ref{thm:five} and~\ref{thm:seven} concern degrees five and
+seven, respectively. In both constructions the rank can be chosen
+independently of the required neighborhood, starting at rank two.
+We obtain explicit finite orders and make no assertion of infinite
+oscillation or equal edge lengths. The ordinary hypercubic lattices,
+with one site per translation cell, lie outside these constructions.
 
 \paragraph{Construction.}
 Replace each vertex of a tree by a complete bipartite graph, called a
@@ -380,9 +383,9 @@ The graph may depend on $K$.
 
 \subsection{The three-dimensional realization}
 
-The geometric conditions listed in \cite[p.~1]{F17} can be imposed
-without changing the incidences. We give the details because a single
-choice of a site in one cube prescribes all its translates.
+The geometric conditions in \cite[p.~1, items~1--4]{F17} can be
+imposed without changing the incidences. We give the details because
+a single choice of a site in one cube prescribes all its translates.
 
 \begin{proposition}\label{prop:space}
 The graph $G_3^{(7)}$ has an embedding by straight segments invariant
@@ -648,27 +651,39 @@ $s$ & $Z_{s,s}$ & $Z_{s-1,s}$\\
 \end{tabular}
 \end{center}
 
-Fix an internal matching in the root cell and divide out the partition
-functions of the branches with connecting edges absent. Each internally
-unused site gives a factor $y=1+zh$, according as the external edge
-is absent or present. Thus an internal matching with $j$ edges has
-relative weight $z^j y^{2s-2j}$. Set
+Let $h_n$ be the root vacancy in a cut branch of depth $n$. First
+attach such a branch to every site of a central cell, so all incoming
+vacancy messages equal $h_n$. Divide out the partition functions of
+the branches with connecting edges absent. Each internally unused
+site gives a factor $y_n=1+zh_n$, according as its external edge is
+absent or present. An internal matching with $j$ edges therefore has
+relative weight $z^j y_n^{2s-2j}$. Set
 \[
- w=z/y^2,\qquad u(w)=\frac{Z_{s-1,s}(w)}{Z_{s,s}(w)} .
+ w_n=z/y_n^2,\qquad u(w)=\frac{Z_{s-1,s}(w)}{Z_{s,s}(w)} .
 \]
-The probability of internal vacancy at the distinguished site is $u$.
-The probability of full vacancy is $q=u/y$. If $e$ denotes the
-probability its external edge is used, then $u=q+e$.
+At a distinguished site the probability of internal vacancy is $u(w_n)$.
+It splits into full vacancy $q_n=u(w_n)/y_n$ and occupation of the
+external edge with probability $e_n=zh_n q_n$. Thus $zq_n^2=w_n u(w_n)^2$.
 
-Cut that edge. Its two endpoints have branch vacancy $h$, and putting
-the edge back gives weight $zh^2$ relative to absence. Hence
+In a second finite truncation, join two branches of equal depth $n$
+across the cut edge. Both endpoints have vacancy $h_n$ before joining,
+so using the edge has weight $zh_n^2$ relative to absence. The edge
+occupation probability $\tilde e_n$ and the vacancy $\tilde q_n$ at
+either endpoint therefore satisfy
 \[
- e=\frac{zh^2}{1+zh^2},\qquad q=\frac{h}{1+zh^2},\qquad
- e(1-e)=zq^2=wu^2 .
+ \tilde e_n=\frac{zh_n^2}{1+zh_n^2},\qquad
+ \tilde q_n=\frac{h_n}{1+zh_n^2},\qquad
+ \tilde e_n(1-\tilde e_n)=z\tilde q_n^2 .
 \]
-These identities follow on finite branches of equal depth at the cut,
-and stabilization gives the same $q$ as above. In particular $h$ can
-be eliminated entirely. Write $\zeta(w)$ for the activity $z$ in
+The two finite truncations need not give the same vacancy. For each
+fixed radius, both rooted balls eventually agree with that of $\tree_s$.
+By Lemma~\ref{lem:local}, $q_n$ and $\tilde q_n$ stabilize coefficientwise
+to $q$, and $h_n$ to $h$. Since $\tilde e_n=zh_n\tilde q_n$, both edge
+probabilities stabilize to $e=zhq$. This coefficient stabilization
+allows us to combine the two calculations. With $w=z/(1+zh)^2$ we have
+$u=q+e$ and $e(1-e)=zq^2=wu^2$, where $u=u(w)$.
+
+We can now eliminate $h$. Write $\zeta(w)$ for the activity $z$ in
 the new variable and $\phat(w)=p(\zeta(w))$ for the covered fraction.
 Then
 \begin{equation}\label{eq:w}
@@ -907,6 +922,11 @@ Two axes & $145/972$ & $16559$ & $457972147922734549$\\
 \end{tabular}
 \end{center}
 
+The ordinary infinite two-row square ladder studied by Lebowitz and
+Scaramazza \cite[Appendix~A, eqs.~(38) and~(40)]{LS16} has two squares
+per vertex and $m_4=49/216$ in our normalization ($p=2\rho$), whereas
+our periodic strip has one square per vertex, $m_4=17/72$ and $m_{30}<0$.
+
 To reproduce the strip row, close a ring of $\ell>61$ cells.
 A radius-$30$ site ball is unchanged since one step crosses at most
 one cell boundary. Index a transfer matrix by subsets $I,J$ of the
@@ -935,10 +955,8 @@ both ways of separating its two links lose both displayed witnesses.
 In the tree of squares both lists stay positive through order $45$.
 Within the method of matching a tree of complete bipartite cells
 through these orders, one must enlarge the square to obtain a failure.
-These finite checks give no all-order sign rule for cubic lattices.
-In particular, the question for degree three in ranks $d\ge2$ and
-the low-rank degree-four cases such as $d=2$ remain unresolved by our
-constructions. The same holds for the standard hypercubic lattices.
+These finite checks do not settle either positivity question for
+degree three in ranks $d\ge2$.
 
 \clearpage
 \section*{Acknowledgments}
@@ -963,7 +981,7 @@ P.~Butera, P.~Federbush and M.~Pernici,
 \doi{10.1016/j.physa.2015.05.106}{Positivity of the virial coefficients
 in lattice dimer models and upper bounds on the number of matchings on
 graphs}, \emph{Physica A} \textbf{437} (2015), 278--294.
-\arxiv{1502.06734}.
+\arxiv{1502.06734v2}.
 
 \bibitem{Cs}
 P.~Csikv\'ari,
@@ -972,23 +990,32 @@ graphs}, \emph{Israel J. Math.} \textbf{215} (2016), no.~1, 99--134.
 
 \bibitem{F17}
 P.~Federbush, Regular bipartite lattices with large values of
-$\theta_{2,2,2}/C_4$, \arxiv{1712.00613} (2017, revised 2018).
+$\theta_{2,2,2}/C_4$, \arxiv{1712.00613v4} (2017, revised 2018).
 
 \bibitem{F21}
 P.~Federbush, Four amazing positivities with dimers/$i$-matchings,
-\arxiv{2105.10772} (2021, revised 2022).
+\arxiv{2105.10772v5} (2021, revised 2022).
 
 \bibitem{Godsil}
 C.~D.~Godsil, \doi{10.1002/jgt.3190050310}{Matchings and walks in
 graphs}, \emph{J. Graph Theory} \textbf{5} (1981), no.~3, 285--297.
 
+\bibitem{LS16}
+J.~L.~Lebowitz and J.~A.~Scaramazza,
+\doi{10.1088/0953-8984/28/41/414004}{A note on Lee--Yang zeros in the
+negative half-plane}, \emph{J. Phys.: Condens. Matter} \textbf{28}
+(2016), no.~41, 414004. \arxiv{1603.00121v2}.
+
 \bibitem{LR}
 Lunars Research,
-\href{\lunars}{Sign changes of monomer--dimer virial and entropy
-coefficients on vertex-transitive lattices} (2026).
-See also the accompanying
-\href{\lunars/tree/main/audit}{geometric constructions} and
-\href{\lunars/blob/main/audit/previous/verify.log}{exact coefficient tables}.
+\href{\lunars/paper/Monomer-Dimer-Signs.tex}{Sign changes of
+monomer--dimer virial and entropy coefficients on vertex-transitive
+lattices} (2026), commit \texttt{\lunarsrev}.
+For the separate periodic constructions, see
+\href{\lunars/audit/Dimensions.tex\#L323-L354}{\texttt{audit/Dimensions.tex},
+Sections~12--13} and
+\href{\lunars/audit/previous/verify.log\#L11-L13}{\texttt{audit/previous/verify.log},
+lines~11--13}.
 
 \end{thebibliography}
 \end{document}

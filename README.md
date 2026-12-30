@@ -7,7 +7,7 @@ Peiwei Wu and Qian Peng · 2026-12-30
 For every integer $d\ge 2$, each construction gives a connected, simple,
 vertex-transitive bipartite graph with a free, cofinite $\mathbb Z^d$ action
 and ball growth of order $R^d$. Both positivity conjectures in
-[Federbush, I.4 and II.3](https://arxiv.org/abs/2105.10772) fail on each
+[Federbush v5, I.4 and II.3](https://arxiv.org/abs/2105.10772v5) fail on each
 graph. The first negative indices are independent of the chosen rank.
 
 | Cell | Degree | First negative entropy correction | First negative virial coefficient |
@@ -28,13 +28,16 @@ in three dimensions for the degree-seven graph. Section 3 proves the
 thermodynamic and fixed-density limits near zero and exact agreement
 through the required order on every indicated finite periodic quotient.
 
-[Lunars Research](https://github.com/DiscreteAlias/monomer-dimer-virial)
-obtained sign changes in ranks four and six, including degree-four
-examples. Their accompanying geometric constructions give the same
-degree-five pair of exact coefficients in a progression of ranks.
-The two families here allow a prescribed rank starting at two.
-The hypercubic lattices and the rank-two cases in degrees three and
-four remain outside these results.
+[Lunars Research](https://github.com/DiscreteAlias/monomer-dimer-virial/blob/5e37cc2cfc80928a7f7f98fc92a2875f3db7ee70/paper/Monomer-Dimer-Signs.tex)
+found sign changes on unit-contact lattices in ranks four and six,
+including examples of degree four.
+[Sections 12–13 of their audit](https://github.com/DiscreteAlias/monomer-dimer-virial/blob/5e37cc2cfc80928a7f7f98fc92a2875f3db7ee70/audit/Dimensions.tex#L323-L354)
+describe separate constructions in arithmetic progressions of ranks.
+The [degree-five calculation in Section 12](https://github.com/DiscreteAlias/monomer-dimer-virial/blob/5e37cc2cfc80928a7f7f98fc92a2875f3db7ee70/audit/previous/verify.log#L11-L13)
+gives the same two exact coefficients as Theorem 1.
+Theorems 1 and 2 cover degrees five and seven, respectively, in every
+rank starting at two. The ordinary hypercubic lattices lie outside
+these constructions.
 
 ## Reproduce the calculations
 
