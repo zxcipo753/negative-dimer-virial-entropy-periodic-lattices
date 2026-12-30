@@ -1,0 +1,26 @@
+{
+  "title": "Negative Dimer Entropy Corrections and Virial Coefficients on Vertex-Transitive Bipartite Lattices of Every Rank at Least Two",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For every d ≥ 2 we construct two infinite vertex-transitive bipartite ℤᵈ-periodic graphs on which both of Federbush's coefficient positivity conjectures fail. In degree five the first negative coefficients of the entropy correction and of the virial series occur at orders 25 and 45, respectively. In degree seven they occur at orders 18 and 35. A finite matrix group excludes short relations between cells, while an affine action supplies the independent periods. This separates the rank from the local matching calculation. Every finite quotient by a positive multiple of the displayed period group already gives the stated coefficients. The rank-three example of degree seven admits a crossing-free straight-line embedding with unit coordinate periods. Lunars Research previously obtained counterexamples in ranks four and six, including examples of degree four. Our results leave open the hypercubic case and the corresponding rank-two questions in degrees three and four.",
+  "keywords": [
+    "monomer-dimer model",
+    "matching polynomial",
+    "virial expansion",
+    "periodic graphs",
+    "vertex transitivity"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,994 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.30in,textheight=9.00in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Negative Dimer Entropy Corrections and Virial Coefficients on Vertex-Transitive Bipartite Lattices of Every Rank at Least Two},
+pdfauthor={Qian Peng and Peiwei Wu},
+pdfsubject={Monomer-dimer model on periodic graphs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\phat}{\widehat p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\vir}{\mathcal P}
+\newcommand{\Gfive}{G_d^{(5)}}
+\newcommand{\Gseven}{G_d^{(7)}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\lunars}{https://github.com/DiscreteAlias/monomer-dimer-virial}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.35em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\title{\Large\bfseries Negative Dimer Entropy Corrections and Virial\\
+Coefficients on Vertex-Transitive Bipartite Lattices\\
+of Every Rank at Least Two}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $d\ge2$ we construct two infinite vertex-transitive bipartite
+$\Z^d$-periodic graphs on which both of Federbush's coefficient
+positivity conjectures fail. In degree five the first negative coefficients
+of the entropy correction and of the virial series occur at orders $25$
+and $45$, respectively. In degree seven they occur at orders $18$ and
+$35$. A finite matrix group excludes short relations between cells,
+while an affine action supplies the independent periods. This separates
+the rank from the local matching calculation. Every finite quotient by
+a positive multiple of the displayed period group already gives the
+stated coefficients. The rank-three example of degree seven admits a
+crossing-free straight-line embedding with unit coordinate periods.
+Lunars Research previously obtained counterexamples in ranks four
+and six, including examples of degree four. Our results leave open the
+hypercubic case and the corresponding rank-two questions in degrees
+three and four.
+\end{abstract}
+
+\section{Two coefficient inequalities}\label{sec:intro}
+
+How much of the positivity observed on the square and cubic lattices
+follows from symmetry alone? Butera, Federbush and Pernici
+\cite{BFP13,BFP15} computed long positive initial segments of the dimer
+expansions on these and other lattices. Federbush
+\cite[Sections I and II]{F21} records positivity through order twenty
+on hypercubic lattices in every dimension. His conjectures I.4 and II.3
+ask for positivity at \emph{all} orders on every infinite regular
+vertex-transitive bipartite lattice. We give examples violating both
+inequalities in each prescribed periodic rank $d\ge 2$.
+
+A lattice here is a connected infinite graph with a finitely generated
+abelian group of automorphisms having finitely many vertex orbits
+\cite[p.~1]{F17}. Our translation group acts freely and is isomorphic
+to $\Z^d$. We also establish ball growth of order $R^d$. Transitivity
+refers to the full graph automorphism group. A fundamental domain can contain many
+vertices.
+
+\paragraph{Normalization.}
+A matching of $j$ edges has weight $z^j$. Write $P(z)$ for the limiting
+logarithm of the partition function per vertex. Following
+\cite[eqs.~(3)--(12)]{BFP15}, we use the covered fraction
+$p(z)=2zP'(z)$, twice the number of dimers per vertex in expectation.
+For degree $r$, put
+\begin{equation}\label{eq:phys}
+ \vir(p)=P(z(p))=\sum_{k\ge1}m_kp^k,\qquad
+ \lambda(p)=\vir(p)-\tfrac p2\log z(p).
+\end{equation}
+The entropy splits as $\lambda=R_r+A$ with
+\begin{equation}\label{eq:ent}
+ \begin{aligned}
+ R_r(p)&=\tfrac12(p\log r-p\log p-2(1-p)\log(1-p)-p),\\
+ A(p)&=\lambda(p)-R_r(p)=\sum_{k\ge2}a_kp^k .
+ \end{aligned}
+\end{equation}
+Section~\ref{sec:limit} proves these expansions near zero, gives
+$\lambda$ its fixed-density interpretation, and derives the identity of
+\cite[eq.~(12)]{BFP15}
+\begin{equation}\label{eq:dual}
+ m_1=\tfrac12,\qquad m_k=\frac1k-(k-1)a_k\quad(k\ge2).
+\end{equation}
+Thus at order $k$ the two conjectures together assert exactly
+$0<a_k<1/(k(k-1))$. A negative $a_k$ forces $m_k>1/k$, whereas
+a negative $m_k$ forces $a_k$ above the upper endpoint. A single
+example violating both inequalities must do so at different orders.
+
+\begin{theorem}[Degree five]\label{thm:five}
+For every integer $d\ge2$ there is a connected simple $5$-regular
+vertex-transitive bipartite lattice $\Gfive$ with a free cofinite
+$\Z^d$-action and $|B(o,R)|=\Theta(R^d)$. On this lattice
+\begin{align*}
+ a_{25}&=-\frac{100030154174937638999}{1117587089538574218750000},\\
+ m_{45}&=-\frac{366673228833112290417756099231458718431}
+                 {124900090270330110797658562660217285156250}.
+\end{align*}
+All $a_2,\ldots,a_{24}$ and $m_1,\ldots,m_{44}$ are strictly positive.
+\end{theorem}
+
+\begin{theorem}[Degree seven]\label{thm:seven}
+For every integer $d\ge2$ there is a connected simple $7$-regular
+vertex-transitive bipartite lattice $\Gseven$ with a free cofinite
+$\Z^d$-action and $|B(o,R)|=\Theta(R^d)$. On this lattice
+\begin{align*}
+ a_{18}&=-\frac{74858616508873049}{341830068818969812284},\\
+ m_{35}&=-\frac{6841833905912359102614674771408641247}
+                {1070069044235980333563563003849377848070}.
+\end{align*}
+All $a_2,\ldots,a_{17}$ and $m_1,\ldots,m_{34}$ are strictly positive.
+In rank three the lattice has a crossing-free periodic straight-line
+embedding in $\R^3$ with the unit-cube properties in \cite[p.~1]{F17}.
+\end{theorem}
+
+\paragraph{Relation to earlier counterexamples.}
+The choice of subtraction in \eqref{eq:ent} matters. The entropy on
+the $r$-regular tree exceeds $R_r$ by
+\[
+ \tfrac12((r-p)\log(1-p/r)+p)
+ =\sum_{k\ge2}\frac{p^k}{2k(k-1)r^{k-1}}
+\]
+by the tree formula in \cite[Section~4]{Cs}. Csikv\'ari also observed
+failures of coefficient positivity for the finite graphs $C_4$ and
+$K_{3,3}$. Federbush \cite[eqs.~(3)--(4)]{F17} obtained a negative
+sixth coefficient relative to the tree entropy on periodic bipartite
+graphs and proposed vertex transitivity as a possible restriction.
+The finite differences of matching counts in Sections III and IV of
+\cite{F21} have different quantifiers from the lattice questions here.
+
+Lunars Research \cite{LR} gives vertex-transitive unit-contact examples
+in degree four at ranks four and six and in degree five at rank six.
+On each of those lattices both sequences take each sign infinitely
+often. Their accompanying \emph{Monomer--dimer signs in four and six
+dimensions}, p.~12, gives a separate construction in ranks
+$1+786432t$ for positive integers $t$. Its degree-five calculation has
+exactly the pair in Theorem~\ref{thm:five}, including the first negative
+orders. The same archive realizes prescribed neighborhoods of trees of
+complete bipartite cells in arithmetic progressions of ranks.
+
+Here the rank can be chosen independently of the required neighborhood.
+In particular the two theorems apply in ranks two and three. We obtain
+explicit finite orders and make no assertion of infinite oscillation
+or equal edge lengths. The ordinary hypercubic lattices, with one site
+per translation cell, remain outside these constructions. The cases
+of degrees three and four in rank two are also left open here.
+
+\paragraph{Construction.}
+Replace each vertex of a tree by a complete bipartite graph, called a
+cell, and let one edge leave each site of the cell. This gives an easy
+rooted matching calculation but exponential volume growth. If the
+cells are indexed directly by commuting steps, even two independent
+steps satisfy a relation of length four. We instead label cells by
+elements of a group with two projections. A finite projection excludes
+short relations, and a second projection makes long words translate in
+independent directions. We first construct these groups and graphs.
+A deletion identity then transfers the rooted calculation to the
+periodic graphs with no error up to the required order.
+
+\section{A prescribed neighborhood in any rank}\label{sec:groups}
+
+For both families let $s$ be the number of sites on each side of a cell,
+$r=s+1$, $N$ the largest required coefficient index, and $L=2N+1$.
+The following are the parameters. The signs label the two possible
+translation steps, in increasing order of the label $i$.
+\begin{center}
+\begin{tabular}{@{}ccccccl@{}}
+\toprule
+$s$ & $r$ & $N$ & $L$ & labels $i$ & $(\varepsilon_i)$ & $M$\\
+\midrule
+4 & 5 & 45 & 91 & $0,1,2,3$ & $(+,+,-,-)$ & $97$\\
+6 & 7 & 35 & 71 & $1,2,\ldots,6$ & $(+,+,+,-,-,-)$ & $Q=13^{143}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $S e_j=e_{j+1}$ for the cyclic permutation of the standard basis
+of $\Z^d$, with subscripts modulo $d$. Given elements $F_i$ of a finite
+matrix group $D$, set
+\begin{equation}\label{eq:group}
+ H=\langle h_i=(F_i,\varepsilon_i e_0,1)\rangle
+ \ \le\ D\times(\Z^d\rtimes C_d),\qquad
+ (F,v,k)(G,w,j)=(FG,v+S^kw,k+j).
+\end{equation}
+The last coordinate is taken modulo $d$. Only the generated subgroup
+indexes cells. We require that no nonempty freely reduced word of
+length at most $L$ in the $F_i^{\pm1}$ be the identity. We also
+require $(F_\alpha F_\beta^{-1})^M=I$ for two labels with respective
+signs $+1,-1$. We take $(\alpha,\beta)=(0,2)$ or $(1,4)$ in the
+two rows.
+
+\subsection{Four labels and truncated polynomials}\label{sec:four}
+
+Let $\mathcal R=\F_{97}[t]/(t^{92})$ and $D=\GL_4(\mathcal R)$.
+For the standard columns $f_i$ and the rows $u_i$ with zero at $i$
+and ones elsewhere put
+\[
+ E_{ab}=f_a u_b,\qquad M_i=E_{ii},\qquad F_i=I+tM_i.
+\]
+The rule $E_{ab}M_c=0$ if $b=c$ and $E_{ab}M_c=E_{ac}$ otherwise
+gives $M_i^2=0$. Thus $F_i^k=I+ktM_i$ even for negative integers $k$.
+
+Write a reduced word as a product of maximal runs
+$F_{i_1}^{k_1}\cdots F_{i_b}^{k_b}$. Consecutive indices differ,
+each exponent is nonzero, and $\sum |k_j|\le91$. Taking the linear
+term from each factor gives
+\[
+ [t^b]\prod_{j=1}^b (I+k_jtM_{i_j})
+      =E_{i_1i_b}\prod_{j=1}^b k_j\ne0.
+\]
+The matrix is nonzero, every scalar survives modulo $97$, and
+$b\le91$ keeps the term below the truncation. For a nonempty word
+this excludes the identity. Finally $F_0F_2^{-1}=I+X$ with entries
+of $X$ divisible by $t$. The binomial expansion in characteristic
+$97$ gives $(I+X)^{97}=I+X^{97}=I$.
+
+\subsection{Six labels and integral involutions}\label{sec:six}
+
+On seven coordinates indexed from $0$ to $6$, let $B_i$ fix every
+coordinate except $i$ and set
+\[
+ (B_i x)_i=2\sum_{k\ne i}x_k-x_i.
+\]
+These integer matrices satisfy $B_i^2=I$. Use $D=\GL_7(\Z/Q\Z)$ and
+$F_i=B_iB_0$ modulo $Q$ for $1\le i\le6$.
+
+Expand a positive letter as the pair of subscripts $i,0$ and a
+negative letter as $0,i$. Delete $0,0$ at each positive-to-negative
+junction. Free reduction ensures that the resulting adjacent nonzero
+indices differ, as do those at a negative-to-positive junction.
+All other junctions separate a zero from a nonzero index. Each letter
+retains its nonzero subscript, so a nonempty word leaves between one
+and $142$ involutions with distinct consecutive subscripts.
+
+Apply this product over the integers to the all-ones column, starting
+on the right. At the update of $i$ choose a previous maximizing
+coordinate $j\ne i$. Initially there is a choice, and subsequently
+the preceding update has made its coordinate the unique maximum.
+Indeed,
+\[
+ (B_i x)_i-x_j=(x_j-x_i)+2\sum_{k\ne i,j}x_k>0.
+\]
+All coordinates stay positive. The largest absolute row sum is $13$,
+so the final maximum lies in $(1,13^{142}]$, strictly below $Q$.
+The resulting column differs from the initial column modulo $Q$.
+
+Use the integer lift $U=B_1B_4$ of $F_1F_4^{-1}$. In the standard
+basis $f_0,\ldots,f_6$, the image of $W=U-I$ lies in the span of
+$f_1,f_4$. Directly $Wf_1=-Wf_4=2(f_1+f_4)$, so $W$ kills their sum
+and $(U-I)^3=0$. Since $Q$ is odd,
+\[
+ U^Q=I+Q(U-I)+\binom Q2(U-I)^2\equiv I\pmod Q.
+\]
+This proves both required properties in the second row as well.
+
+\subsection{Translations and edges}\label{sec:graph}
+
+In \eqref{eq:group} the element $h_\alpha h_\beta^{-1}$ has affine
+part $(2e_0,0)$. The two power computations therefore give
+\begin{equation}\label{eq:period}
+ \tau_0=(h_\alpha h_\beta^{-1})^M=(I,2M e_0,0),\qquad
+ \tau_j=h_\alpha^j\tau_0h_\alpha^{-j}=(I,2M e_j,0).
+\end{equation}
+The group $T=\{(I,2M v,0):v\in\Z^d\}$ generated by these elements
+is normal of finite index in $H$. Indeed it is the kernel of reduction
+of the vector coordinate modulo $2M$, keeping the matrix and shift
+coordinates. We use the period subgroups $194\Z^d$ and $2Q\Z^d$,
+respectively. For every integer $n\ge1$ the quotient $H/nT$ still
+projects to the same finite matrix image, so all short-word exclusions
+hold there as well.
+
+At $g\in H$ place sites $R_i(g),L_i(g)$. The edges, taken once each,
+are
+\begin{equation}\label{eq:edges}
+ \{R_i(g),L_j(g)\}\quad\text{for all }i,j,\qquad
+ \{R_i(g),L_i(gh_i)\}\quad\text{for all }i .
+\end{equation}
+The first set forms a $K_{s,s}$. The external neighbor of $L_i(g)$
+is $R_i(gh_i^{-1})$. Relations of lengths one and two are excluded,
+so the signed steps are distinct and nontrivial. The graph is simple,
+bipartite and $(s+1)$-regular. Each cell is connected and contraction
+of the cells gives the Cayley graph of the generating steps. Hence the
+graph is connected. We denote it by $\Gfive$ or $\Gseven$ according
+to its degree. We use the same rule on $H/nT$ for its finite quotients.
+
+\subsection{Transitivity, growth and the local model}
+
+Left multiplication by $H$ preserves \eqref{eq:edges} and is
+transitive on cells. We describe automorphisms fixing the identity cell
+that move any site there to any other. Suppose that a permutation $\pi$
+of labels satisfies $\varepsilon_{\pi(i)}=c\varepsilon_i$ for one sign
+$c$. If a matrix automorphism permutes the $F_i$ accordingly, combine
+it with $(v,k)\mapsto(cv,k)$ on the affine factor. This maps $h_i$ to
+$h_{\pi(i)}$ and therefore preserves $H$. Using it on cells and applying
+$\pi$ on both sides of each cell preserves both edge rules.
+
+For $s=4$ take the bitwise exclusive-or $\pi(i)=i\mathbin{\oplus}a$
+of two-bit labels, for each $a\in\{0,1,2,3\}$. The high bit determines
+the sign, so $c=\varepsilon_a$. Permuting matrix coordinates by $\pi$
+conjugates $M_i$ to $M_{\pi(i)}$. For $s=6$ take the permutations
+\[
+ (1\,2\,3)(4\,5\,6),\qquad (1\,4)(2\,5)(3\,6),
+\]
+with $c=1,-1$ respectively. Fixing coordinate $0$, their permutation
+matrices conjugate $B_i$ to $B_{\pi(i)}$ and fix $B_0$. In each family
+these actions are transitive on labels.
+
+To exchange sides, let $J e_j=-e_{-1-j}$. Then $J^2=I$ and
+$JS=S^{-1}J$, so $(v,k)\mapsto(Jv,-k)$ is an automorphism. It sends
+the affine part of each $h_i$ to its inverse. On matrices use
+$t\mapsto-t$ for $s=4$ and conjugation by $B_0$ for $s=6$. Both send
+each $F_i$ to $F_i^{-1}$. Denote the combined map on $H$ by $\sigma$.
+Exchanging $R,L$ as we apply $\sigma$ sends an external edge to
+\[
+ \{L_i(\sigma(g)),R_i(\sigma(g)h_i^{-1})\},
+\]
+again an edge. This proves vertex transitivity.
+
+The action of $T$ by left multiplication is free and cofinite. Starting
+at the identity cell, a graph step changes $v$ by at most one in the
+$\ell^1$ norm. The remaining coordinates and the site labels have only
+finitely many values, giving $|B(o,R)|=O((1+R)^d)$. Conversely,
+connectivity gives a finite upper bound $C$ on the distances from $o$
+to $\tau_j^{\pm1}o$ for $0\le j<d$. Translating and concatenating these
+paths puts all distinct $\prod_j\tau_j^{b_j}o$ with
+$\sum_j|b_j|\le R/C$ in the ball. This proves the lower bound of order
+$R^d$ as $R\to\infty$.
+
+Write $\tree_s$ for the graph obtained from the Cayley tree of the free
+group on the $s$ labels by using \eqref{eq:edges} with free generators
+at every cell. Thus its graph of cells is a $2s$-regular tree. Internal
+cycles of the $K_{s,s}$ are retained.
+
+\begin{lemma}\label{lem:balls}
+The induced ball of radius $N$ at any site of the periodic graph, and
+of every quotient by $nT$ with $n\ge1$, agrees with the corresponding
+rooted ball of $\tree_s$.
+\end{lemma}
+\begin{proof}
+If two distinct reduced paths of length at most $N$ from the same cell
+had a common endpoint, following one and reversing the other would
+give a nonempty reduced relation of length at most $2N$. An extra
+adjacency between distinct cells in this ball beyond the tree edges
+would give one of length at most $2N+1$.
+Indeed, append its label to the first path and cancel against the
+second. Complete cancellation would make the adjacency a tree edge.
+The matrix projection rules out both obstructions. We may therefore
+restore the cells with all incident labels and directions in place.
+Every site path of length at most $N$ crosses at most $N$ cell
+boundaries, so its vertices and all induced edges lie in this restored
+graph. The identification works in both directions.
+\end{proof}
+
+\begin{remark}[Agreement to any prescribed order]\label{rem:any}
+For an integer $K\ge45$, choose a prime $\ell>2K+1$ and in
+Section~\ref{sec:four} replace $\mathcal R$ by
+$\F_\ell[t]/(t^{2K+2})$. Each nonzero run exponent of absolute value
+at most $2K+1$ survives and $X^\ell=0$. The same proof gives periods
+$2\ell\Z^d$ and agreement through radius $K$. By the locality result
+below, all coefficients through $K$ agree with the rooted calculation.
+The graph may depend on $K$.
+\end{remark}
+
+\subsection{The three-dimensional realization}
+
+The geometric conditions listed in \cite[p.~1]{F17} can be imposed
+without changing the incidences. We give the details because a single
+choice of a site in one cube prescribes all its translates.
+
+\begin{proposition}\label{prop:space}
+The graph $G_3^{(7)}$ has an embedding by straight segments invariant
+under the three unit coordinate translations. Each open unit cube of
+the integer grid contains finitely many vertices, all vertices lie
+in these interiors, and edges lie within a cube or join face-neighboring
+cubes. Two distinct edges meet only at a common endpoint.
+\end{proposition}
+\begin{proof}
+Write $v=2Q b+u$ coordinatewise, with $b\in\Z^3$ and $0\le u_j<2Q$.
+The data $(F,k,u,\text{side},i)$ give a finite set of site types. Each
+type that occurs has exactly one copy at every $b$, by
+\eqref{eq:period}. Right steps by $h_i$ and $h_i^{-1}$ change $v$
+by $\varepsilon_i e_k$ and $-\varepsilon_i e_{k-1}$, respectively.
+Thus the cube index $b$ stays fixed or moves by one unit along an axis.
+
+Give each type $a$ a distinct point $x_a\in(0,1)^3$ and place its
+copies at $b+x_a$. Join adjacent sites by straight segments. Each edge
+has distinct endpoint types. Moreover an unordered pair of types
+determines at most one orbit of edges under translations. To see this,
+fix the copy of the $R$ type. Its internal neighbors have distinct
+labels and its external neighbor changes the matrix coordinate since
+$F_i\ne I$.
+
+It suffices to consider finitely many pairs of edges up to common
+translation. With the first $R$ endpoint in cube zero, its edge lies
+in the union of that closed cube and at most one neighboring closed
+cube. Only boundedly many cube indices for the second $R$ endpoint
+allow an intersection. We now specify conditions to exclude for these
+pairs.
+\begin{itemize}
+\item With four different endpoint types, exclude coplanarity. The
+determinant of three differences from one endpoint is a nonzero
+polynomial in the offsets, since the four points vary independently.
+\item With one common type at distinct translates, the two copies
+differ by a fixed nonzero integer vector. Exclude vanishing of the
+determinant of that vector and the two edge directions. The other
+two endpoints vary independently, so this polynomial is nonzero.
+With an actual common endpoint, exclude collinearity instead.
+\item With both types common, the edges are translates of one edge.
+Exclude parallelism of its direction with the nonzero translation
+vector. The direction varies over an open set.
+\end{itemize}
+Collinearity and parallelism are tested by the squared norm of a
+cross product. Coincidence of two offsets can likewise be excluded by
+a nonzero polynomial. A finite product of these nonzero polynomials
+cannot vanish throughout the open box of choices. For example, the
+last assertion follows by induction on the number of variables from
+the univariate root bound. Choose offsets where the product is nonzero.
+Every vertex has incident edges, so an unrelated vertex in the interior
+of an edge would also cause a forbidden intersection. Local finiteness
+in space follows from the cube bounds. This gives the claimed embedding.
+\end{proof}
+
+\section{Locality and the thermodynamic limit}\label{sec:limit}
+
+For a finite simple graph $F$ of maximum degree at most $r$ let
+$C_j(F)$ count its $j$-edge matchings. Write
+\[
+ Z_F(z)=\sum_{j\ge0} C_j(F)z^j,\qquad
+ q_F(v)=\frac{Z_{F-v}(z)}{Z_F(z)},\qquad Z_{\varnothing}=1.
+\]
+For real $z>0$, $q_F(v)$ is the probability that $v$ is uncovered.
+The connection of matching polynomials with trees of self-avoiding
+walks goes back to Godsil \cite{Godsil}. Ab\'ert, Csikv\'ari and
+Hubai \cite{ACH} relate local convergence to the matching measure and
+free energy. Here a direct argument also gives the finite order of
+agreement needed for Lemma~\ref{lem:balls}.
+
+\begin{lemma}\label{lem:local}
+On $|z|\le1/(4r)$ one has $Z_F(z)\ne0$ and $|q_F(v)|\le2$.
+The coefficients of $q_F(v)$ through order $k$ depend only on the
+rooted induced radius-$k$ ball.
+\end{lemma}
+\begin{proof}
+A matching either misses $v$ or pairs it with one neighbor. Hence
+\begin{equation}\label{eq:del}
+ Z_F=Z_{F-v}+z\sum_{u\sim v}Z_{F-v-u},\qquad
+ q_F(v)=\frac{1}{1+z\sum_{u\sim v}q_{F-v}(u)} .
+\end{equation}
+Induct on the number of vertices from the empty graph. For smaller
+graphs the ratios have modulus at most two, so the term added to
+one in the denominator has modulus at most $1/2$. This proves the
+bound and nonvanishing, since $Z_F$ is $Z_{F-v}$ times that
+denominator.
+
+For locality, the constant coefficient is one. The factor $z$ means
+that degree $k$ uses only degrees through $k-1$ of the neighbor ratios.
+Every path of length at most $k-1$ from $u$ after deletion of $v$
+lies in the original radius-$k$ ball. The induced ball therefore
+determines each smaller rooted ball, completing induction.
+\end{proof}
+
+For $V=|V(F)|>0$, choose the logarithm vanishing at zero. Counting
+the $2j$ covered vertices in each matching gives
+\begin{equation}\label{eq:average}
+ P_F=V^{-1}\log Z_F,\qquad
+ p_F=2zP_F'(z)=1-\frac1V\sum_v q_F(v).
+\end{equation}
+For $k\ge1$ the Cauchy bound on $q_F$ gives
+\begin{equation}\label{eq:cauchy}
+ |[z^k]p_F|\le2(4r)^k,\qquad |[z^k]P_F|\le(4r)^k/k .
+\end{equation}
+
+\subsection{Periodic quotients and free boxes}
+
+Consider the quotients by $nT$ as $n\to\infty$ or induced subgraphs
+on boxes of $n$ consecutive periods in each direction, centered at the
+origin. For either family write $v=2M b+u$ as in the embedding proof.
+A step changes the period index $b$ by at most one in $\ell^1$.
+For fixed $k$ and $n>2k+1$, paths through length $k$ in the quotient
+lift from any chosen representative, with no identifications or extra
+adjacencies in the ball. Indeed a nonzero difference in $n\Z^d$
+would require length at least $n$. In a free box with $n>2k$, at most
+a fraction $1-(1-2k/n)^d$ of sites lie in the $k$ outer layers of periods.
+
+By transitivity and Lemma~\ref{lem:local}, the average vacancy in
+\eqref{eq:average} converges coefficientwise to the vacancy at a single
+infinite root. The boundary contribution vanishes by the same uniform
+coefficient bound. The bounds \eqref{eq:cauchy} give a geometric
+majorant on every smaller closed disk. The limits $P,p$ are analytic
+there with $P(0)=0$ and $p=2zP'(z)$. At a site of degree $r$,
+\eqref{eq:del} gives $p(z)=rz+O(z^2)$, so $z(p)$ is analytic at zero.
+
+For the stronger finite assertion, use Lemma~\ref{lem:balls} at each
+site of each quotient, even when $n=1$. Let $q$ be the vacancy series
+at a root of $\tree_s$, defined by stabilization in finite balls. Then
+\begin{equation}\label{eq:agree}
+ p_F(z)\equiv p(z)\equiv 1-q(z)\pmod {z^{N+1}}
+ \qquad(F=G_d^{(r)}/nT,\ n\ge1).
+\end{equation}
+Integration of $p/(2z)$ preserves agreement through $N$, as does
+series reversion since $p'(0)=r\ne0$. This argument uses no free
+energy of tree balls, whose boundary occupies a nonvanishing fraction
+of their sites.
+
+\subsection{Matchings of prescribed size}
+
+\begin{proposition}\label{prop:entropy}
+For either sequence of finite graphs above, fix sufficiently small
+$p>0$. For any sequence of integers $j$ with $2j/V\to p$ one has
+\[
+ \lim_{V\to\infty}\frac{\log C_j(F)}{V}
+       =P(z(p))-\frac p2\log z(p).
+\]
+\end{proposition}
+\begin{proof}
+Take $p<1/2$ so small that $0<z=z(p)<1/(4r)$. Give the random
+matching size $X$ probabilities $C_i(F)z^i/Z_F$. Differentiation gives
+\[
+ \mathbb E X=V p_F(z)/2,\qquad
+ \operatorname{Var}X=Vz p_F'(z)/2=O(V)
+\]
+by analytic convergence. Chebyshev's inequality puts at least half
+the mass within $V^{2/3}$ of the mean for large $V$. Some $i$ there
+has probability at least $1/(2(V+1))$. Thus $2i/V\to p$ and taking
+logarithms proves the formula for $i$.
+
+For $E$ edges and any $\ell$-matching, at most $2r\ell$ edges meet
+its covered vertices. Counting additions of one edge in both directions
+gives
+\[
+ (E-2r\ell)C_\ell(F)\le(\ell+1)C_{\ell+1}(F)\le E C_\ell(F).
+\]
+As $E/V\to r/2$, the lower multiplier divided by $V$ tends to
+$r(1/2-p)>0$ when $\ell/V\to p/2$. Positivity propagates from the
+empty matching. In a fixed small neighborhood of $p/2$ the adjacent
+ratios are bounded above and away from zero uniformly for large $V$.
+Moving from $i$ to $j$ takes $o(V)$ steps and changes the logarithm
+by $o(V)$.
+\end{proof}
+
+\subsection{Entropy and virial coefficients}
+
+Differentiating \eqref{eq:phys} cancels the terms in $z'(p)$ and gives
+\begin{equation}\label{eq:log}
+ \lambda'(p)=-\tfrac12\log z(p),\qquad
+ A'(p)=-\tfrac12\log\frac{r z(p)(1-p)^2}{p}.
+\end{equation}
+The second logarithm has analytic argument with value one at zero.
+Also $A(0)=0$ by continuity, proving that $A$ starts in degree two.
+Now $\vir=\lambda-p\lambda'$ and
+$R_r-pR_r'=-\log(1-p)-p/2$. Consequently
+\[
+ \vir(p)=-\log(1-p)-p/2+A(p)-pA'(p),
+\]
+which proves \eqref{eq:dual}. In particular \eqref{eq:agree} determines
+both lists of density coefficients through $N$. The same argument at
+finite volume uses the expression on the right of \eqref{eq:phys}
+for the Legendre transform of $P_F$.
+
+\section{Exact calculation of the signs}\label{sec:calculation}
+
+All calculations on $\tree_s$ concern a rooted site or a branch
+obtained by cutting an external edge. One may first perform them on
+finite trees of cells and then stabilize each coefficient by
+Lemma~\ref{lem:local}. At any fixed depth the branches at different
+sites have the same rooted form. Indeed the symmetries of $K_{s,s}$
+identify the distinguished sites, and all other sites carry disjoint
+branches of the preceding depth. This proves the assertion inductively.
+We give two calculations for each $s$ and a further check for $s=4$.
+
+\subsection{Vertex deletion and triangular extraction}\label{sec:tri}
+
+Let $h$ be the vacancy at a site whose external edge has been cut,
+in the branch on that side. Let $D_{a,b}$ be the vacancy at a specified
+site in the part of size $a$ of a remaining $K_{a,b}$, where every
+remaining site has its external branch. After traversing an internal
+edge in \eqref{eq:del}, the new site is in the part of size $b$ and
+the opposite part has size $a-1$. After traversing an external edge,
+the old cell is inaccessible because the unique link back has a
+deleted endpoint. Disconnected components cancel in the ratio. Thus
+\begin{equation}\label{eq:system}
+ h=\frac1{1+sz D_{s,s-1}},\qquad
+ D_{a,b}=\frac1{1+z h+bzD_{b,a-1}},\qquad
+ q=D_{s,s}.
+\end{equation}
+Here $1\le a\le s$, $0\le b\le s$, and the last denominator term is
+omitted for $b=0$.
+
+For specificity write $X[j]=[z^j]X$. Initialize $h[0]=D_{a,b}[0]=1$
+and $p[0]=0$. Multiplying by the denominators gives, successively
+for $j=1,\ldots,N$,
+\begin{equation}\label{eq:loop}
+ \begin{aligned}
+ h[j]&=-s[z^{j-1}]hD_{s,s-1},\\
+ D_{a,b}[j]&=-[z^{j-1}]D_{a,b}(h+bD_{b,a-1}),\\
+ p[j]&=-D_{s,s}[j].
+ \end{aligned}
+\end{equation}
+All products on the right require only indices below $j$. For example,
+$h[1]=-s$, $D_{a,b}[1]=-(1+b)$ and $p[2]=-r(2r-1)$.
+The pressure coefficients follow from \eqref{eq:average}. Start with
+$W=1$ and $B=\sum_{j=1}^N p[j]z^j/(2j)$. For $k=1,\ldots,N$ perform
+in order, modulo $z^{N+1}$,
+\begin{equation}\label{eq:remove}
+ W\leftarrow Wp,\qquad m_k\leftarrow [z^k]B/r^k,\qquad
+ B\leftarrow B-m_k W .
+\end{equation}
+After the first assignment $W$ starts with $r^kz^k$. Subtraction
+therefore removes the entire degree-$k$ term and leaves every lower
+coefficient zero. This proves the extraction by induction. Obtain the
+$a_k$ from \eqref{eq:dual}.
+
+\subsection{Whole-cell polynomials and a change of activity}\label{sec:cell}
+
+For an ordinary complete bipartite graph write
+\[
+ Z_{a,b}(w)=\sum_{j=0}^{\min(a,b)}
+       \binom aj\binom bj j!\,w^j .
+\]
+The factor counts the two matched subsets and a bijection. The full
+and one-site-deleted polynomials used below have the following
+coefficient lists, starting with the constant term.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$s$ & $Z_{s,s}$ & $Z_{s-1,s}$\\
+\midrule
+4 & $(1,16,72,96,24)$ & $(1,12,36,24)$\\
+6 & $(1,36,450,2400,5400,4320,720)$ & $(1,30,300,1200,1800,720)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fix an internal matching in the root cell and divide out the partition
+functions of the branches with connecting edges absent. Each internally
+unused site gives a factor $y=1+zh$, according as the external edge
+is absent or present. Thus an internal matching with $j$ edges has
+relative weight $z^j y^{2s-2j}$. Set
+\[
+ w=z/y^2,\qquad u(w)=\frac{Z_{s-1,s}(w)}{Z_{s,s}(w)} .
+\]
+The probability of internal vacancy at the distinguished site is $u$.
+The probability of full vacancy is $q=u/y$. If $e$ denotes the
+probability its external edge is used, then $u=q+e$.
+
+Cut that edge. Its two endpoints have branch vacancy $h$, and putting
+the edge back gives weight $zh^2$ relative to absence. Hence
+\[
+ e=\frac{zh^2}{1+zh^2},\qquad q=\frac{h}{1+zh^2},\qquad
+ e(1-e)=zq^2=wu^2 .
+\]
+These identities follow on finite branches of equal depth at the cut,
+and stabilization gives the same $q$ as above. In particular $h$ can
+be eliminated entirely. Write $\zeta(w)$ for the activity $z$ in
+the new variable and $\phat(w)=p(\zeta(w))$ for the covered fraction.
+Then
+\begin{equation}\label{eq:w}
+ g=wu^2,\qquad e=g+e^2,\quad e(0)=0,\qquad
+ \phat=1-u+e,\qquad \zeta=\frac{g}{(1-\phat)^2}.
+\end{equation}
+Since $u=1-sw+O(w^2)$, we have $\phat=rw+O(w^2)$ and
+$\zeta=w+O(w^2)$. Writing $e_j=[w^j]e$, we have
+$e_j=[w^j]g+\sum_{i=1}^{j-1}e_i e_{j-i}$ for $j\ge1$.
+Thus \eqref{eq:w} uses no data from \eqref{eq:loop}.
+
+For a series $Y(w)$ with a simple zero and any power series $H(w)$,
+Lagrange inversion gives
+\begin{equation}\label{eq:lag}
+ [Y^j]H(w(Y))=\frac1j[w^{j-1}]H'(w)
+                      \frac{w^j}{Y(w)^j},\qquad j\ge1 .
+\end{equation}
+Indeed $j$ times the left side is the residue of
+$Y^{-j}\dd H(w(Y))$. Substitution preserves residue since
+$Y^b\dd Y$ is an exact derivative for $b\ne-1$, while $Y'/Y$ has
+residue one. Substituting $Y=Y(w)$ proves the formula.
+
+Use $Y=\phat$ and the regular series
+\[
+ C=\frac{w\zeta'}{\zeta},\qquad B=\frac{\dd}{\dd w}\log\frac{r g}{\phat},
+ \qquad D=\frac w\phat .
+\]
+For $H=P(\zeta)$ the derivative is $\phat\zeta'/(2\zeta)$.
+For $H=A'(\phat)$ the derivative is $-B/2$ by \eqref{eq:log}.
+Applying \eqref{eq:lag} at indices $k$ and $k-1$, respectively, gives
+\begin{equation}\label{eq:coeff}
+ m_k=\frac{[w^{k-1}]CD^{k-1}}{2k},\qquad
+ a_k=-\frac{[w^{k-2}]BD^{k-1}}{2k(k-1)}\quad(k\ge2)
+\end{equation}
+with the first formula also valid for $k=1$. Order $N$ in
+\eqref{eq:w} gives $C,D$ through $N-1$ and $B$ through $N-2$.
+Indeed $C=1+w(\log(\zeta/w))'$ and
+$B=(\log(g/w))'-(\log(\phat/w))'$. In particular this computation
+obtains the entropy coefficients independently of the virial ones.
+
+\subsection{A labelled count for four sites per side}\label{sec:label}
+
+A third calculation distinguishes the tested site before summing
+matchings. Enumerate all $2^{16}$ subsets of the internal edges and
+reject repeated endpoints. For a surviving set with $j$ edges let
+$f=1$ if the tested site is free internally and $f=0$ otherwise.
+With $y=1+zh$, define three sums over the surviving sets by
+\[
+ U=\sum f z^j y^{8-2j-f},\qquad
+ V_b=\sum z^j y^{8-2j-f},\qquad V_o=\sum z^j y^{8-2j}.
+\]
+The distinguished site has no external choice in a cut branch, which
+explains subtraction of $f$ in the first two exponents. Its vacancy
+requires $f=1$ and no use of that edge even at the full root. Thus
+$h=U/V_b$ and $q=U/V_o$. The update for $h$ uses its input only
+through $1+zh$ and has unit denominator. It gains one order of
+agreement at every iteration, so $N$ updates from $h=1$ suffice.
+
+We may also extract $m_k$ directly from this $p=1-q$ by taking
+$Y=p(z)$ and $H=P(z)$ in \eqref{eq:lag}. With $F=p(z)/z$ and
+$b=k-1$, this gives
+\[
+ 2k m_k=[z^b]F^{-b}.
+\]
+For $G=F^{-b}$, the identity $FG'=-bF'G$ gives $G[0]=r^{-b}$ and
+\[
+ G[j]=-\frac1{rj}\sum_{i=1}^j(j-i+bi) F[i]G[j-i]\qquad(1\le j\le b).
+\]
+As a check on the logarithm, the calculation in $w$ also expands
+$g$ in powers of $\phat$ by triangular subtraction. Write $w(p)$
+for the inverse of $\phat$ and set $f(p)=r g(w(p))/p$, $c=\log f$.
+In powers of $p$, the identity $f'=fc'$ and $f[0]=1$ give
+$c[j]=f[j]-\frac1j\sum_{i=1}^{j-1}i c[i]f[j-i]$.
+Equation~\eqref{eq:log} yields $a_k=-c[k-1]/(2k)$.
+
+\subsection{Finite certificates}
+
+\begin{proof}[Completion of the proofs of Theorems~\ref{thm:five} and~\ref{thm:seven}]
+The graph assertions follow from Section~\ref{sec:groups}, including
+Proposition~\ref{prop:space} for the embedding. It remains to evaluate
+the finite recurrences. The first coefficients of \eqref{eq:loop} are
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$s$ & $p[1]$ & $p[2]$ & $p[3]$ & $p[4]$ & $p[5]$ & $p[6]$\\
+\midrule
+4 & 5 & $-45$ & 485 & $-5689$ & 70005 & $-888093$\\
+6 & 7 & $-91$ & 1435 & $-24805$ & 451747 & $-8503339$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each product $XY$ in \eqref{eq:loop} and \eqref{eq:remove},
+use $\sum_{i=0}^j X[i]Y[j-i]$ at index $j$, discarding indices above
+$N$. To check all earlier signs, let $b$ denote the proposed first
+negative entropy index. After each step of \eqref{eq:remove}, compare
+$k m_k$ with $0$ and $1$, as prescribed by \eqref{eq:dual}.
+The resulting bounds are
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$s$ & $b$ & $N$ & $m_2$ & $\min_{1\le k<N} k m_k$ &
+ $\max_{2\le k<b} k m_k$\\
+\midrule
+4 & 25 & 45 & $9/20$ & $>17/100$ & $=49/50$\\
+6 & 18 & 35 & $13/28$ & $>1/20$ & $<249/250$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $b$ we obtain
+\[
+ m_{25}^{(5)}=\frac{1962675303405894670249}{46566128730773925781250},
+ \qquad
+ m_{18}^{(7)}=\frac{1191950344675441063}{20107651106998224252},
+\]
+where the superscript specifies the degree. These exceed $1/b$
+in their respective rows. Substitution in \eqref{eq:dual} gives the
+two negative $a_b$ in the statements. The final division
+in \eqref{eq:remove} gives exactly the displayed negative $m_N$.
+The minimum and maximum comparisons prove strict positivity at all
+earlier indices of the respective sequences. By \eqref{eq:agree} each
+calculation applies in every asserted rank and to every quotient by
+$nT$.
+\end{proof}
+
+The accompanying \texttt{verify.py} implements the finite arithmetic
+with integers and rational numbers. It checks the composition
+$p(\zeta(w))=\phat(w)$ and compares both full coefficient lists from
+\eqref{eq:remove} and \eqref{eq:coeff}. For $s=4$ it also checks the
+labelled count and the two further extractions in
+Section~\ref{sec:label}. It tests the matrix identities, allowed
+transitions and bounds used in the short-word inductions. The ranks
+tested for periods, signed generators and site permutations are
+$d\in\{2,3\}$ in degree five and $d\in\{2,3,7\}$ in degree seven.
+The all-rank assertion for $d\ge2$ is proved algebraically in
+Section~\ref{sec:groups}. The embedding and limiting arguments are
+also proved in the text.
+
+\section{What changes when the cells are squares?}\label{sec:square}
+
+Using $K_{2,2}$ instead gives degree three. On a strip indexed by
+$x\in\Z$, join $R_i(x)$ to $L_i(x+1)$ for $i=0,1$. This produces
+both negative signs at relatively small orders, but the strip has
+linear growth. One might try to keep the same local graph and add an
+independent period.
+
+\begin{lemma}\label{lem:strip}
+Any connected infinite graph whose rooted induced radius-five balls
+are those of the strip has linear growth.
+\end{lemma}
+\begin{proof}
+Every strip vertex belongs to exactly one square. Indeed an external
+edge in a four-cycle would require a second edge across the same cut.
+As the external edges form a matching, the two crossings would have to
+alternate with two internal edges. But the crossing endpoints in each
+cell lie on the same side, so no such internal edge exists.
+Uniqueness of the square is visible within radius two. It partitions
+the proposed graph into squares with one external edge per vertex.
+From a root the other vertices of its square are within distance two,
+their external neighbors within three and the squares of those
+neighbors within five. Hence the four links pair off to exactly two
+other squares as on the strip. Contract the squares and merge parallel
+edges. The result is a connected infinite $2$-regular simple graph,
+a double ray. Each square has four sites and diameter two, so the
+original graph has linear growth.
+\end{proof}
+
+Consider now the two-axis graph on cells $x\in\Z^2$ with links
+$R_i(x)L_i(x+e_i)$ for $i=0,1$. It is connected by the two steps.
+Translations, exchange of coordinates and labels together, and
+inversion of coordinates with side exchange give vertex transitivity.
+The strip has the analogous symmetries. Figure~\ref{fig:square}
+compares the two graphs with the tree of squares.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.47pt,
+    site/.style={circle,draw,fill=white,minimum size=4.5pt,inner sep=0pt},
+    base/.style={site,fill=black,minimum size=5.5pt}]
+\begin{scope}
+  \foreach \i in {-2,-1,0,1}{
+    \draw (.83*\i,0) to[bend left=19] (.83*\i+.83,0);
+    \draw (.83*\i,0) to[bend right=19] (.83*\i+.83,0);
+  }
+  \foreach \i in {-2,-1,1,2}{\node[site] at (.83*\i,0) {};}
+  \node[base] at (0,0) {};
+  \node at (0,-1.91) {\small Strip};
+\end{scope}
+\begin{scope}[shift={(4.95,0)}]
+  \foreach \a in {0,90,180,270}{
+    \begin{scope}[rotate=\a]
+      \draw (0,0)--(.75,0);
+      \foreach \b in {-43,0,43}{
+        \draw (.75,0)--++(\b:.74) node[site] {};
+      }
+      \node[site] at (.75,0) {};
+    \end{scope}
+  }
+  \node[base] at (0,0) {};
+  \node at (0,-1.91) {\small Tree of cells};
+\end{scope}
+\begin{scope}[shift={(9.90,0)}]
+  \foreach \a in {0,90,180,270}{
+    \begin{scope}[rotate=\a]
+      \draw (0,0)--(1.49,0);
+      \draw (.745,0)--(.745,.745)--(0,.745);
+    \end{scope}
+  }
+  \foreach \a in {0,90,180,270}{
+    \begin{scope}[rotate=\a]
+      \node[site] at (.745,0) {};
+      \node[site] at (1.49,0) {};
+      \node[site] at (.745,.745) {};
+    \end{scope}
+  }
+  \node[base] at (0,0) {};
+  \node at (0,-1.91) {\small Two axes};
+\end{scope}
+\end{tikzpicture}
+\caption{Radius-two neighborhoods after contracting each square to a
+point. The filled point is the root. Each line represents one external
+edge. On the right, two paths of length two reach each diagonal cell.}
+\label{fig:square}
+\end{figure}
+
+The last two columns below give numerators over common denominators.
+For the middle row we use the rooted calculation on $\tree_2$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Arrangement & $m_6$ & $31886460\,a_{10}$ & $16210220612075905068\,m_{30}$\\
+\midrule
+Strip & $415/2916$ & $-6661$ & $-200524307103378107$\\
+Tree of cells & $145/972$ & $16019$ & $455876408751582277$\\
+Two axes & $145/972$ & $16559$ & $457972147922734549$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the strip row, close a ring of $\ell>61$ cells.
+A radius-$30$ site ball is unchanged since one step crosses at most
+one cell boundary. Index a transfer matrix by subsets $I,J$ of the
+two labels, specifying the incoming and outgoing occupied links.
+Its entry is $z^{|J|}Z_{2-|I|,2-|J|}(z)$. The surviving left and
+right sites are complete to one another, and each outgoing edge is
+charged once. The trace of the $\ell$-th power counts each ring
+matching once, including its uniquely specified links across the
+closing cut. For this trace $Z$ use $p_F=z Z'/(2\ell Z)$ in
+\eqref{eq:remove}. The verifier tries all $64$ subsets of the four internal and two
+outgoing edges for each incoming state and also counts by vertex
+deletion on rings of $62$ and $63$ cells.
+
+The tree row uses \eqref{eq:loop}. For the two-axis row apply
+\eqref{eq:del} at $R_0(0)$, recording deleted vertices along each
+path and returning one at residual order zero. To reuse a computation
+with $k$ orders left, recenter at $R_0(0)$ by the stated symmetries.
+Retain the first deleted site on every path of length at most $k$
+that meets a deletion. Any path of that length to a forgotten site
+must first meet a retained one. This leaves the rooted ball in the remaining graph
+unchanged. The tree and two-axis series agree through order nine and
+separate at ten.
+
+Thus retaining the strip neighborhoods precludes higher rank, while
+both ways of separating its two links lose both displayed witnesses.
+In the tree of squares both lists stay positive through order $45$.
+Within the method of matching a tree of complete bipartite cells
+through these orders, one must enlarge the square to obtain a failure.
+These finite checks give no all-order sign rule for cubic lattices.
+In particular, the question for degree three in ranks $d\ge2$ and
+the low-rank degree-four cases such as $d=2$ remain unresolved by our
+constructions. The same holds for the standard hypercubic lattices.
+
+\clearpage
+\section*{Acknowledgments}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{ACH}
+M.~Ab\'ert, P.~Csikv\'ari and T.~Hubai,
+\doi{10.1007/s10955-015-1309-7}{Matching measure, Benjamini--Schramm
+convergence and the monomer--dimer free energy},
+\emph{J. Stat. Phys.} \textbf{161} (2015), no.~1, 16--34.
+
+\bibitem{BFP13}
+P.~Butera, P.~Federbush and M.~Pernici,
+\doi{10.1103/PhysRevE.87.062113}{Higher-order expansions for the
+entropy of a dimer or a monomer-dimer system on $d$-dimensional lattices},
+\emph{Phys. Rev. E} \textbf{87} (2013), no.~6, 062113.
+
+\bibitem{BFP15}
+P.~Butera, P.~Federbush and M.~Pernici,
+\doi{10.1016/j.physa.2015.05.106}{Positivity of the virial coefficients
+in lattice dimer models and upper bounds on the number of matchings on
+graphs}, \emph{Physica A} \textbf{437} (2015), 278--294.
+\arxiv{1502.06734}.
+
+\bibitem{Cs}
+P.~Csikv\'ari,
+\doi{10.1007/s11856-016-1375-9}{Matchings in vertex-transitive bipartite
+graphs}, \emph{Israel J. Math.} \textbf{215} (2016), no.~1, 99--134.
+
+\bibitem{F17}
+P.~Federbush, Regular bipartite lattices with large values of
+$\theta_{2,2,2}/C_4$, \arxiv{1712.00613} (2017, revised 2018).
+
+\bibitem{F21}
+P.~Federbush, Four amazing positivities with dimers/$i$-matchings,
+\arxiv{2105.10772} (2021, revised 2022).
+
+\bibitem{Godsil}
+C.~D.~Godsil, \doi{10.1002/jgt.3190050310}{Matchings and walks in
+graphs}, \emph{J. Graph Theory} \textbf{5} (1981), no.~3, 285--297.
+
+\bibitem{LR}
+Lunars Research,
+\href{\lunars}{Sign changes of monomer--dimer virial and entropy
+coefficients on vertex-transitive lattices} (2026).
+See also the accompanying
+\href{\lunars/tree/main/audit}{geometric constructions} and
+\href{\lunars/blob/main/audit/previous/verify.log}{exact coefficient tables}.
+
+\end{thebibliography}
+\end{document}
